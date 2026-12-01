@@ -15,6 +15,8 @@ pdf = canvas.Canvas(outputname, pagesize=(height, width))
 teamName = "   " + teamName
 teamNameSize = 10
 
+pageNumber = 1
+
 fontSize = 9
 
 spaceInTop = 20
@@ -51,6 +53,7 @@ def drawSeparationLines() :
 
 def drawStringInPtr(line, size = fontSize, bold = False, codeMode = False) :
     global ptr
+    global pageNumber
 
     if ptr[0] - size - spaceBeatweanLines < 0 :
         ptr[0] = width - spaceInTop
@@ -60,8 +63,11 @@ def drawStringInPtr(line, size = fontSize, bold = False, codeMode = False) :
 
             drawSeparationLines()
 
+            pageNumber = pageNumber + 1
+
             pdf.setFont(font, fontSize)
             pdf.drawString(0, width - teamNameSize - spaceBeatweanLines, teamName)
+            pdf.drawString(height - fontSize * len(str(pageNumber)), width - teamNameSize - spaceBeatweanLines, str(pageNumber))
 
             ptr[1] = 0
 
@@ -82,6 +88,7 @@ drawSeparationLines()
 
 pdf.setFont(font, fontSize)
 pdf.drawString(0, width - teamNameSize - spaceBeatweanLines, teamName)
+pdf.drawString(height - fontSize * len(str(pageNumber)), width - teamNameSize - spaceBeatweanLines, str(pageNumber))
 
 directoryNumber = 1
 
